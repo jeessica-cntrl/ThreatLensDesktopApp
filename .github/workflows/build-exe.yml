@@ -1,0 +1,27 @@
+name: Build EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Run build script
+        working-directory: ThreatLens-JavaFX
+        shell: cmd
+        run: echo.| call build-installer.bat
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThreatLens-exe
+          path: ThreatLens-JavaFX/**/*.exe
+          if-no-files-found: error
