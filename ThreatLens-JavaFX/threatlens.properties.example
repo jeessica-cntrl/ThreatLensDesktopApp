@@ -1,0 +1,32 @@
+# ThreatLens optional services
+# =================================================================================
+# HOW TO USE THIS FILE
+#  1. Copy this file and rename the copy to  threatlens.properties
+#  2. Put it in the folder you start ThreatLens from, OR in
+#       <your home folder>/.threatlens/threatlens.properties
+#       (Windows: C:\Users\<you>\.threatlens\threatlens.properties)
+#  3. Paste your keys after the "=" signs below. No quotes, no spaces. Leave a key empty to keep that service off.
+#  4. Open ThreatLens > Settings > "Reload configuration". Each service then shows Configured / Not set.
+#  5. Click the "Online API" or "AI Assist" card to choose the mode. "Rule-Based" always works without any key.
+#
+# Instead of this file you can use environment variables (they win over the file):
+#   THREATLENS_VIRUSTOTAL_API_KEY, THREATLENS_AI_API_KEY, THREATLENS_AI_MODEL,
+#   THREATLENS_VIRUSTOTAL_URL, THREATLENS_AI_ENDPOINT
+#
+# PRIVACY: Online API sends URLs to VirusTotal; AI Assist sends the text to Anthropic.
+#          By default only Medium/High risk inputs are sent (Settings > "Send every input").
+#
+# NEVER write a real key in THIS example file and NEVER commit threatlens.properties
+# (it is listed in .gitignore).
+# =================================================================================
+
+# Online API mode: VirusTotal v3. Free key: https://www.virustotal.com -> your profile -> API key
+# (free keys are rate limited: about 4 requests/minute, 500/day)
+virustotal.api.key=
+#virustotal.base.url=https://www.virustotal.com/api/v3
+
+# AI Assist mode: Anthropic Messages API. Key: https://console.anthropic.com (pay-as-you-go, needs credit)
+ai.api.key=
+# Optional. Default is the current small, fast model. Use any valid model ID from the Anthropic docs.
+#ai.model=claude-haiku-5-5
+#ai.endpoint=https://api.anthropic.com/v1/messages
